@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Valentinstag 💘</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: pink;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+a {
+    font-size: 24px;
+    display: block;
+    text-align: center;
+    margin-top: 40px;
+    color: red;
+    cursor: pointer;
+}
+
+#popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    z-index: 10;
+}
+
+button {
+    padding: 10px 25px;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+#nein {
+    position: absolute;
+}
+
+#rueckmeldung {
+    margin-top: 20px;
+    font-size: 18px;
+    color: darkred;
+}
+
+.heart {
+    position: fixed;
+    color: red;
+    font-size: 20px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% { top: -10%; opacity: 1; }
+    100% { top: 110%; opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<a onclick="zeigePopup()">💌 Klick mich</a>
+
+<div id="popup">
+    <h2>Willst du mein Valentinstag-Partner sein? 💖</h2>
+    <button onclick="antwort('JA')">Ja 😍</button>
+    <button id="nein" onmouseover="fliehe()">Nein 😢</button>
+
+    <div id="rueckmeldung"></div>
+</div>
+
+<script>
+function zeigePopup() {
+    document.getElementById("popup").style.display = "block";
+    starteHerzen();
+}
+
+function antwort(wahl) {
+    const zeit = new Date().toLocaleString();
+    const text = `Antwort: ${wahl} 💘 (${zeit})`;
+
+    document.getElementById("rueckmeldung").innerText = text;
+
+    // Speicherung im Browser
+    localStorage.setItem("valentinsAntwort", text);
+
+    // OPTIONAL: E-Mail Rückmeldung (deine Mail eintragen!)
+    // window.location.href = `mailto:DEINEEMAIL@gmail.com?subject=Valentinstag Antwort 💘&body=${encodeURIComponent(text)}`;
+
+    alert(wahl === "JA" ? "JAAAA 🥰💖" : "Das gibt’s doch nicht 😢");
+}
+
+/* Nein läuft weg */
+function fliehe() {
+    const nein = document.getElementById("nein");
+    const popup = document.getElementById("popup");
+
+    const maxX = popup.offsetWidth - nein.offsetWidth;
+    const maxY = popup.offsetHeight - nein.offsetHeight;
+
+    nein.style.left = Math.random() * maxX + "px";
+    nein.style.top = Math.random() * maxY + "px";
+}
+
+/* Herzen */
+function starteHerzen() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
